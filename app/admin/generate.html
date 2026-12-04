@@ -613,7 +613,7 @@ function finishGen(filled, shortDays, over){
     + (shortDays ? '정원이 모자란 날 ' + shortDays + '일' : '모든 날이 정원을 채웠어요')
     + ' · ' + (over ? '한도를 넘긴 기사 ' + over + '명' : '한도를 넘긴 기사 없어요');
   document.getElementById('gen-note').textContent =
-    '[저장하기] 를 눌러야 저장돼요.';
+    document.body.classList.contains('embed') ? '' : '[저장하기] 를 눌러야 저장돼요.';
   const x = document.getElementById('gen-x');
   x.textContent = '결과 보기';
   x.className = 'btn';
