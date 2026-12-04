@@ -1,0 +1,16 @@
+/* 39번 개선안 공통 — 시연에 필요 없는 것을 걷어낸다 (원래 색 그대로) */
+body.embed #genmask{display:none!important}              /* 채우는 동안 표를 가리던 창 */
+body.embed #save,body.embed #wipe,body.embed #why-open,body.embed #src{display:none!important}
+body.embed .page > div[style*="margin-bottom:20px"]:not(.kpi-row){display:none!important}
+.ai-head{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;
+  border-bottom:0!important;padding:10px 0 12px!important;margin-bottom:8px!important}
+.ai-head .ym{grid-column:2}
+.ai-act{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:10px}
+.ai-kpi{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:22px;align-items:baseline}
+.ai-kpi b{font-size:30px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:8px}
+.ai-kpi span{font-size:17px;color:var(--slate);font-weight:600}
+body.embed .ai-act .btn{min-height:48px;padding:10px 26px;font-size:18px}
+body.embed #legend{font-size:15px!important;gap:18px!important}
+body.embed #legend i{width:14px!important;height:14px!important}
+/* 지금 처리 중인 날짜 칸 강조 */
+body.embed .grid-shell{padding-top:10px}

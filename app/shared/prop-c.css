@@ -1,0 +1,13 @@
+/* 39번 최종 — 차량번호는 칸 안에 두고, 4자리가 들어가는 한 가장 크게 보이게 한다.
+   칸 36px · 번호 15px. 기사칸 · 합계 · 주최대를 좁혀 남는 폭을 칸에 준다 */
+body.embed .kpi-row{display:none!important}
+body.embed table.sched td.cell{width:36px!important;min-width:36px!important}
+body.embed th.rowhead,body.embed td.rowhead{width:116px!important;min-width:116px!important;padding:0 8px}
+body.embed td.total,body.embed td.hrs,body.embed th.total,body.embed th.hrs{width:46px!important;min-width:46px!important}
+body.embed table.sched tbody td.cell .cell-in{font-size:14px;inset:2px;letter-spacing:-.05em;font-weight:700}
+body.embed td.rowhead,body.embed table.sched tbody td.cell,body.embed td.total,body.embed td.hrs{height:36px!important}
+body.embed .rh-in{gap:6px}
+body.embed .rh-name{font-size:15px}
+body.embed .rh-tag{font-size:10px;padding:2px 6px}
+body.embed table.sched thead th{height:30px!important;font-size:13px}
+body.embed tfoot td{height:30px!important}

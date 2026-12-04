@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="../shared/tokens.css">
 <link rel="stylesheet" href="../shared/app.css">
-<link rel="stylesheet" href="../shared/embed-ai.css">
+<link rel="stylesheet" href="../shared/embed-ai.css"><link rel="stylesheet" href="../shared/prop-common.css"><link rel="stylesheet" href="../shared/prop-c.css">
 <style>
 /* 배차 결과가 폭을 다 쓰도록 옆자리를 비웠다.
    배정 이유는 오른쪽 서랍(.side-dock, shared/app.css)으로 옮겨 볼 때만 자리를 차지한다 */
@@ -218,12 +218,12 @@ const store = DMS_STORE.browserStore();
 
 /* 발표 공개본: 처음 연 사람도 바로 [배차 채우기] 를 누를 수 있도록
    신청이 비어 있으면 시연용 신청 23명을 넣어 둔다 */
-document.body.classList.add('embed');
+document.body.classList.add('embed','pc');
 
 /* 슬라이드(4:3) 안에 1680px 짜리 화면을 통째로 담는다.
    transform 으로 줄이면 글자가 그림처럼 뭉개져서, zoom 으로 줄여 글자를 제 크기로 다시 그리게 한다 */
 (function(){
-  const W = 1680;
+  const W = 1390;
   function fit(){
     const z = Math.min(1, innerWidth / W);
     document.documentElement.style.zoom = z;
@@ -707,7 +707,7 @@ document.getElementById('run').onclick = function(){
     document.getElementById('k-over').textContent = over;
     paintSaveState();
     finishGen(filled, shortDays, over);
-    DMS_UI.toast('다 채웠어요. [저장하기] 를 눌러야 저장돼요');
+    if (!document.body.classList.contains('embed')) DMS_UI.toast('다 채웠어요. [저장하기] 를 눌러야 저장돼요');
   }
 
   const stepDay = () => {
@@ -733,7 +733,7 @@ document.getElementById('run').onclick = function(){
    저장한 걸 없애는 건 [근무 기준 설정 > 전부 지우기] 가 할 일이다 */
 document.getElementById('clear').onclick = () => {
   if (running) return;
-  if (pending && !confirm('아직 저장하지 않은 배차가 있어요.\n화면에서 지울까요?')) return;
+  if (pending && !document.body.classList.contains('embed') && !confirm('아직 저장하지 않은 배차가 있어요.\n화면에서 지울까요?')) return;
   pending = null;
   rebuild();
   document.getElementById('stream').innerHTML = '';
@@ -835,5 +835,6 @@ paintSaved();        /* 저장해 둔 배차가 있으면 들어오자마자 보
 paintSaveState();
 
 </script>
+<script>(function(){const h=document.querySelector('.ai-head');const b=document.createElement('div');b.className='ai-act';const c=document.getElementById('clear');c.textContent='다시 하기';b.append(document.getElementById('run'),c);h.append(b);const k=document.createElement('div');k.className='ai-kpi';h.append(k);const f=()=>{k.innerHTML='<span>채운 배차<b>'+document.getElementById('k-fill').textContent+'</b></span><span>정원 미달<b>'+document.getElementById('k-short').textContent+'</b></span><span>한도 초과<b>'+document.getElementById('k-over').textContent+'</b></span>'};f();new MutationObserver(f).observe(document.querySelector('.kpi-row'),{subtree:true,childList:true,characterData:true});})();</script>
 </body>
 </html>
