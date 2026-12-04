@@ -603,7 +603,10 @@ function finishGen(filled, shortDays, over){
   /* 마지막에 남은 한 줄은 이번 달 전체의 결론으로 바꾼다 */
   document.getElementById('gr-day').textContent = '한 달 결과';
   document.getElementById('gr-one').className = 'genrule ' + (over ? 'bad' : 'ok');
-  document.getElementById('gr-t').textContent = cfg.weeklyLimitHours + '시간';
+  /* 이름만 바꾸고 숫자·단위를 그대로 두면 '52시간 · 5 일 연속' 처럼 앞 관문 값이 남는다 */
+  document.getElementById('gr-t').textContent = over ? '한도 초과' : '세 기준 통과';
+  document.getElementById('gr-v').textContent = over;
+  document.getElementById('gr-u').textContent = '명 초과';
   document.getElementById('gr-s').textContent = over
     ? '한도를 넘긴 기사 ' + over + '명'
     : '세 기준을 다 지켰어요 · 한도를 넘긴 기사 없어요';

@@ -14,17 +14,25 @@ body.embed #legend i{width:14px!important;height:14px!important}
 /* 지금 처리 중인 날짜 칸 강조 */
 body.embed .grid-shell{padding-top:10px}
 
-/* 배차 채우기 팝업 — 작게, 필요한 것만(제목 · 며칠째 · 진행바 · 버튼).
+/* 배차 채우기 팝업 — 작게, 필요한 것만(제목 · 며칠째 · 진행바 · 기준 검사 한 줄 · 버튼).
    표를 가리지 않도록 어둡게 덮지 않고 오른쪽 아래 구석에 띄운다 */
 body.embed .genmask{background:transparent;pointer-events:none;align-items:flex-end;justify-content:flex-end;padding:0 34px 66px}
 body.embed .genbox{pointer-events:auto;width:300px;max-width:300px;padding:14px 18px 14px;border-radius:18px;
   box-shadow:0 10px 30px rgba(20,20,19,.22),0 0 0 1px rgba(20,20,19,.06)}
-body.embed .genbox .eyebrow,body.embed .genbox .gs,body.embed .grhead,body.embed .genrules,
+body.embed .genbox .eyebrow,body.embed .genbox .gs,body.embed .genrule .ls,body.embed .genrule .beat,
 body.embed #gen-note,body.embed #gen-right{display:none!important}
+/* 기준 검사 — 한 줄로 작게 (기준 이름 · 지금 값) */
+body.embed .grhead{margin-top:10px;font-size:13px}
+body.embed .genrules{margin:6px 0 0}
+body.embed .genrule{padding:8px 12px;gap:10px;border-radius:12px}
+body.embed .genrule .orb{width:20px;height:20px}
+body.embed .genrule .lt{font-size:16px}
+body.embed .genrule .v b{font-size:20px}
+body.embed .genrule .v i{font-size:12px}
 body.embed .genbox .gt{font-size:19px;margin-top:0}
 body.embed .genroll{margin:6px 0 8px}
 body.embed .genroll .n{font-size:36px}
 body.embed .genroll .u{font-size:16px}
 body.embed .genbar{height:8px}
-body.embed .genfoot{justify-content:flex-end;margin-top:12px}
+body.embed .genfoot{justify-content:flex-end;margin-top:10px}
 body.embed #gen-x{min-height:36px;padding:6px 16px;font-size:15px}
