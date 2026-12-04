@@ -826,21 +826,6 @@ rebuild();
 paintSaved();        /* 저장해 둔 배차가 있으면 들어오자마자 보인다 */
 paintSaveState();
 
-/* 지금 처리 중인 날의 머리칸을 노랗게 비춘다 (공개본 전용) */
-(function(){
-  const kd = document.getElementById('k-day');
-  let on = null;
-  new MutationObserver(() => {
-    if (on) on.classList.remove('ai-scan');
-    on = null;
-    const d = kd.textContent.trim();
-    if (!/^\d+$/.test(d)) return;
-    const row = table.tHead && table.tHead.rows[0];
-    if (!row) return;
-    for (const th of row.cells) if (th.textContent.trim() === d){ on = th; break; }
-    if (on) on.classList.add('ai-scan');
-  }).observe(kd, {childList:true, characterData:true, subtree:true});
-})();
 </script>
 </body>
 </html>
