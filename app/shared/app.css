@@ -1,0 +1,614 @@
+/* 공통 컴포넌트·레이아웃. tokens.css 를 먼저 불러와야 한다. */
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--canvas);color:var(--ink);font-family:var(--font);
+  font-weight:450;font-size:16px;line-height:1.4;
+  -webkit-font-smoothing:antialiased;position:relative;min-height:100vh;
+}
+/* 종이 질감 — 아주 옅은 그레인 */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}
+::selection{background:var(--signal-light);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--dust);border-radius:var(--r-pill);border:3px solid var(--canvas)}
+::-webkit-scrollbar-thumb:hover{background:var(--slate)}
+
+/* ── 타이포 ── */
+h1,h2,h3,h4{font-weight:500;letter-spacing:-.02em}
+.h1{font-size:56px;line-height:1.02;letter-spacing:-.022em}
+.h2{font-size:32px;line-height:1.22}
+.h3{font-size:21px;line-height:1.25}
+.muted{color:var(--slate)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+code{font-size:.92em;background:rgba(20,20,19,.06);padding:2px 6px;border-radius:var(--r-micro)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--slate);
+}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--signal-light);flex-shrink:0}
+
+/* ── 페이지 껍데기 ── */
+.page{max-width:1280px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+.topnav{
+  position:sticky;top:16px;z-index:60;margin:16px auto 0;width:max-content;max-width:calc(100% - 32px);
+  display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-radius:var(--r-pill);padding:9px 12px 9px 22px;box-shadow:var(--e1);overflow-x:auto;
+}
+.topnav .brand{font-size:16px;font-weight:700;letter-spacing:-.03em;margin-right:18px;white-space:nowrap;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.topnav .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);flex-shrink:0}
+.topnav a{font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:none;padding:9px 15px;border-radius:var(--r-pill);white-space:nowrap;transition:background .18s}
+.topnav a:hover{background:var(--canvas)}
+.topnav a[aria-current="page"]{background:var(--ink);color:var(--canvas)}
+.page-head{padding:44px 0 28px}
+.page-head h1{font-size:36px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:14px 0 10px}
+.page-head p{color:var(--slate);font-size:16px;line-height:1.55;max-width:680px}
+
+.live-dot{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ok)}
+.live-dot i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.live-dot.off{color:var(--slate)} .live-dot.off i{background:var(--dust);animation:none}
+
+/* ── 버튼 ── */
+.btn{
+  font-family:var(--font);font-size:15px;font-weight:500;letter-spacing:-.02em;
+  border-radius:var(--r-btn);padding:11px 26px;border:1.5px solid transparent;
+  background:var(--ink);color:var(--canvas);cursor:pointer;
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;
+  transition:transform .14s cubic-bezier(.2,.8,.3,1),box-shadow .18s ease,opacity .18s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:rgba(0,0,0,.12) 0 6px 18px}
+.btn:active{transform:translateY(0) scale(.985)}
+/* 선을 없앤 대신 면으로 세운다. 흰색이나 캔버스색을 쓰면 같은 색 바탕 위에서 사라지므로
+   (모달은 흰 바탕, 페이지는 캔버스 바탕) 둘 중 어느 쪽과도 다른 중간 톤을 깐다 */
+.btn-2{background:rgba(20,20,19,.075);color:var(--ink)}
+.btn-2:hover{background:rgba(20,20,19,.12)}
+.btn-ghost{background:rgba(20,20,19,.075);color:var(--ink)}
+.btn-ghost:hover{background:rgba(20,20,19,.12)}
+.btn-sm{font-size:13.5px;padding:8px 17px;min-height:38px}
+.btn:disabled{opacity:.34;cursor:default;transform:none;box-shadow:none}
+/* 링크라 disabled 를 못 쓰는 버튼 — 아직 갈 때가 아니라는 표시 */
+a.btn.btn-off{opacity:.34}
+
+/* ── 칩 ── */
+.chip{
+  display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-pill);
+  padding:5px 13px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+  /* 흰 카드 위에 놓이는 일이 많아 흰색을 쓰면 사라진다 */
+  background:rgba(20,20,19,.065);color:var(--ink);border:1px solid transparent;
+}
+.chip.ok{background:var(--ok-tint);border-color:transparent;color:var(--ok)}
+.chip.watch{background:var(--watch-tint);border-color:transparent;color:var(--clay)}
+.chip.alert{background:var(--alert-tint);border-color:transparent;color:var(--signal)}
+.chip.info{background:var(--link-tint);border-color:transparent;color:var(--link)}
+.chip-xs{padding:3px 9px;font-size:11px}
+
+/* ── 카드 ── */
+.card{background:var(--lifted);border-radius:var(--r-card);padding:30px;border:1px solid transparent}
+.card-flat{background:var(--white);border-radius:var(--r-card);padding:28px;box-shadow:var(--e1)}
+/* 왼쪽 색 띠로 갈래를 알리던 자리 — 띠를 없애고 바탕색이 그 일을 한다 */
+.note{
+  background:var(--watch-tint);border-radius:var(--r-btn);padding:18px 22px;
+  font-size:14.5px;line-height:1.6;color:var(--granite);
+}
+.note b{color:var(--ink);font-weight:700}
+.note.info{background:var(--link-tint)}
+.note.ok{background:var(--ok-tint)}
+.note.alert{background:var(--alert-tint)}
+.hint{font-size:13px;color:var(--slate);margin-top:12px;line-height:1.55}
+
+/* ── 제약 램프 (궤도 모티프) ── */
+.constraint-track{display:flex;gap:10px;flex-wrap:wrap}
+.lamp{
+  display:flex;align-items:center;gap:11px;background:var(--canvas);
+  border-radius:var(--r-pill);padding:10px 20px 10px 14px;
+  border:1px solid transparent;transition:background .3s,border-color .3s;min-height:44px;
+}
+.lamp .orb{width:26px;height:26px;border-radius:50%;flex-shrink:0;position:relative;display:grid;place-items:center;background:rgba(20,20,19,.06)}
+.lamp .orb::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--dust);transition:background .3s}
+.lamp .lt{font-size:13.5px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.lamp .ls{font-size:11.5px;color:var(--slate);margin-top:2px;line-height:1.2}
+.lamp.active{background:var(--watch-tint)}
+.lamp.active .orb::after{background:var(--signal-light)}
+.lamp.active .orb{animation:orbit 1.1s linear infinite}
+.lamp.active .lt{color:var(--clay)}
+.lamp.done{background:var(--ok-tint)}
+.lamp.done .orb{background:var(--ok)}
+.lamp.done .orb::after{width:0;height:0}
+.lamp.done .orb::before{content:'✓';color:#fff;font-size:14px;font-weight:700;position:absolute;line-height:1}
+.lamp.warn{background:var(--alert-tint)}
+.lamp.warn .orb{background:var(--signal)}
+.lamp.warn .orb::after{width:0;height:0}
+.lamp.warn .orb::before{content:'!';color:#fff;font-size:15px;font-weight:800;position:absolute;line-height:1}
+.lamp.warn .lt{color:var(--signal)}
+@keyframes orbit{
+  0%{box-shadow:0 -13px 0 -11px var(--signal-light)}
+  25%{box-shadow:13px 0 0 -11px var(--signal-light)}
+  50%{box-shadow:0 13px 0 -11px var(--signal-light)}
+  75%{box-shadow:-13px 0 0 -11px var(--signal-light)}
+  100%{box-shadow:0 -13px 0 -11px var(--signal-light)}
+}
+
+/* ── 스케줄 격자 ── */
+.grid-shell{background:var(--white);border-radius:var(--r-card);padding:24px 14px 18px;border:1px solid transparent;overflow:hidden}
+.grid-scroll{overflow-x:auto;padding-bottom:4px}
+/* 폭을 꽉 채운다. 칸마다 36px 를 최소로 잡아 뒀으니 좁은 화면에서는 그 합만큼
+   버티다가 .grid-scroll 이 가로 스크롤을 맡고, 넓은 화면에서는 남는 폭을
+   날짜 칸들이 고르게 나눠 갖는다. 예전에는 표가 1145px 에서 멈춰
+   오른쪽에 빈 자리가 남았다.
+
+   칸이 작아 차량번호가 잘 안 읽힌다고 해서 두 단 키웠다 (29→36→42px · 글자 10.5→13→15px).
+
+   폭 예산은 이렇게 잡는다. 1920 화면에서 사이드바 250px 과 세로 스크롤바 10px 을 빼면
+   1660px 이 남고, .page 좌우 15px×2 와 .grid-shell 14px×2 를 빼면 표에 1602px 을 쓸 수 있다.
+     기사칸 160 + 42×31 + 합계 62 + 주최대 68 = 1592px
+   10px 이 남아 스크롤 없이 들어간다. 여기서 더 키우면 1920 에서도 늘 가로 스크롤이 생긴다 */
+table.sched{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+table.sched th,table.sched td{
+  padding:0;text-align:center;font-size:13px;font-weight:600;
+  border-right:1px solid rgba(20,20,19,.05);border-bottom:1px solid rgba(20,20,19,.05);
+}
+table.sched thead th{
+  height:44px;color:var(--slate);font-weight:700;background:var(--white);
+  position:sticky;top:0;z-index:2;border-bottom:1.5px solid rgba(20,20,19,.14);
+}
+table.sched thead th.wk{color:var(--clay);background:rgba(243,115,56,.05)}
+th.rowhead,td.rowhead{
+  width:160px;min-width:160px;text-align:left;padding:0 16px;
+  position:sticky;left:0;z-index:3;background:var(--white);
+  border-right:1.5px solid rgba(20,20,19,.14);
+}
+td.rowhead{height:48px}
+.rh-in{display:flex;align-items:center;gap:9px}
+.rh-name{font-size:15.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.rh-tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:var(--r-pill);background:var(--gD-t);color:var(--slate);letter-spacing:.02em}
+.rh-tag.dm{background:var(--gB-t);color:var(--clay)}
+
+table.sched td.cell{width:42px;min-width:42px;height:48px;position:relative}
+.cell-in{
+  position:absolute;inset:3px;border-radius:var(--r-micro);
+  display:grid;place-items:center;font-size:15px;font-weight:700;
+  color:var(--dust);background:transparent;letter-spacing:-.03em;
+  transition:background .25s ease,color .25s ease;
+}
+.cell-empty .cell-in{color:rgba(209,205,199,.75);font-weight:500}
+.cell-work .cell-in{background:var(--ok-tint);color:var(--ok);font-size:18px}
+.cell-rest .cell-in{background:rgba(20,20,19,.035);color:var(--dust);font-size:18px}
+.cell-vA .cell-in{background:var(--gA-t);color:var(--gA)}
+.cell-vB .cell-in{background:var(--gB-t);color:var(--clay)}
+.cell-vC .cell-in{background:var(--gC-t);color:var(--gC)}
+.cell-vD .cell-in{background:var(--gD-t);color:var(--ink)}
+.cell-swap .cell-in{box-shadow:inset 0 0 0 1.5px var(--signal-light)}
+/* 본인이 신청하지 않았는데 정원을 채우려고 부른 칸.
+   테두리는 .cell-swap(교체)이 이미 쓰고 있어서 겹치지 않게 오른쪽 위 점으로 구분한다 */
+.cell-standby .cell-in::after{
+  content:'';position:absolute;top:4px;right:4px;width:6px;height:6px;
+  border-radius:50%;background:var(--link);
+}
+/* 변경 전 값을 보고 있는 동안 — 지금 값이 아니라는 걸 옅기로 알린다 */
+.cell-peek .cell-in{opacity:.55}
+.btn.btn-peek-on{background:var(--signal);color:#fff}
+.btn.btn-peek-on:hover{background:var(--clay)}
+
+@keyframes cellLand{
+  0%{transform:scale(.45);opacity:0}
+  55%{transform:scale(1.14);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes cellFlash{0%{background:var(--signal-light);color:#fff}100%{}}
+.cell-anim .cell-in{animation:cellLand .38s cubic-bezier(.2,.9,.3,1.2) both,cellFlash .6s ease-out both}
+
+th.total,td.total{width:62px;min-width:62px;border-left:1.5px solid rgba(20,20,19,.14);background:var(--white)}
+td.total{height:48px;font-size:15.5px;font-weight:700;color:var(--ink)}
+td.total.zero{color:var(--dust);font-weight:500}
+th.hrs,td.hrs{width:68px;min-width:68px;background:var(--white)}
+td.hrs{height:48px;font-size:14px;font-weight:600;color:var(--slate)}
+td.hrs.full{color:var(--ink);background:rgba(20,20,19,.05)}
+td.hrs.over{color:var(--signal);background:var(--alert-tint)}
+
+tfoot td{height:52px;font-size:14.5px;font-weight:700;border-bottom:none}
+tfoot td.rowhead{font-size:14.5px;font-weight:700;color:var(--ink);border-top:1.5px solid rgba(20,20,19,.14)}
+tfoot td.cell{border-top:1.5px solid rgba(20,20,19,.14);color:var(--slate)}
+tfoot td.cell.full{color:var(--ok);background:var(--ok-tint)}
+tfoot td.cell.short{color:var(--signal);background:var(--alert-tint)}
+tfoot td.cell.over{color:var(--clay);background:var(--watch-tint)}
+@keyframes tick{0%{transform:translateY(5px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.ticked{animation:tick .26s ease-out both}
+
+/* ── KPI ── */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.kpi{background:var(--white);border-radius:var(--r-btn);padding:20px 22px;border:1px solid transparent}
+.kpi .k-l{font-size:12px;font-weight:600;color:var(--slate);letter-spacing:-.01em}
+.kpi .k-v{font-size:32px;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin-top:9px;display:flex;align-items:baseline;gap:9px}
+.kpi .k-s{font-size:12px;color:var(--slate);margin-top:5px}
+
+/* ── 로그 스트림 ── */
+.stream{background:var(--canvas);border-radius:var(--r-card);padding:22px;display:flex;flex-direction:column;min-height:280px}
+.stream-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin-top:14px;max-height:420px}
+.slog{background:var(--ok-tint);border-radius:var(--r-btn);padding:11px 14px;font-size:12.5px;line-height:1.45;animation:slideIn .3s ease-out both}
+.slog.warn{background:var(--alert-tint)}
+.slog .sl-t{color:var(--slate);font-size:11px;margin-right:7px;font-variant-numeric:tabular-nums}
+.slog .sl-r{color:var(--slate);display:block;margin-top:3px;font-size:11.5px}
+@keyframes slideIn{0%{transform:translateX(-14px);opacity:0}100%{transform:translateX(0);opacity:1}}
+
+/* ── 시연 리셋 ──
+   여러 번 보여줘야 하니 처음 상태로 되돌리는 길이 늘 손 닿는 곳에 있어야 한다 */
+.demo-mask{
+  position:fixed;inset:0;z-index:400;background:rgba(20,20,19,.5);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.demo-box{
+  background:var(--white);border-radius:var(--r-card);padding:32px 34px 28px;
+  width:100%;max-width:520px;max-height:88vh;overflow-y:auto;box-shadow:var(--e2);
+  animation:mIn .2s cubic-bezier(.2,.8,.3,1) both;
+}
+.demo-box h2{font-size:23px;font-weight:600;letter-spacing:-.03em}
+.demo-desc{font-size:14px;color:var(--slate);line-height:1.6;margin-top:10px}
+.demo-opts{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+.demo-opt{
+  display:flex;align-items:flex-start;gap:12px;background:var(--canvas);
+  border-radius:var(--r-btn);padding:14px 16px;cursor:pointer;transition:background .16s;
+}
+.demo-opt:hover{background:rgba(20,20,19,.09)}
+.demo-opt.on{background:rgba(20,20,19,.13)}
+.demo-opt.off{opacity:.42;cursor:default}
+.demo-opt.off:hover{background:var(--canvas)}
+.demo-opt input{accent-color:var(--ink);width:17px;height:17px;flex-shrink:0;margin-top:2px}
+.demo-opt b{font-size:14.5px;font-weight:600;letter-spacing:-.02em;display:block}
+.demo-opt i{font-size:12.5px;color:var(--slate);font-style:normal;display:block;margin-top:4px;line-height:1.45}
+.demo-n{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:20px}
+.demo-n label{font-size:13px;font-weight:600;color:var(--slate)}
+.demo-n input[type=range]{accent-color:var(--signal);flex:1;min-width:150px;min-height:34px}
+.demo-n b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;min-width:48px}
+.demo-n-s{font-size:12px;color:var(--slate)}
+.demo-hint{font-size:12.5px;color:var(--slate);line-height:1.55;margin-top:12px;min-height:36px}
+.demo-acts{display:flex;gap:10px;margin-top:18px}
+.demo-acts .btn{flex:1;justify-content:center;min-height:50px}
+
+/* 사이드바 맨 아래 — 시연 중에 찾기 쉬워야 한다 */
+.side-reset{
+  width:100%;font-family:var(--font);font-size:13px;font-weight:600;
+  border:none;border-radius:var(--r-btn);cursor:pointer;padding:12px 14px;min-height:44px;
+  background:rgba(255,255,255,.1);color:rgba(243,240,238,.82);
+  transition:background .16s,color .16s;margin-bottom:12px;
+}
+.side-reset:hover{background:var(--signal);color:#fff}
+@media print{ .demo-mask,.side-reset{display:none !important} }
+
+/* ── 저장 상태 줄 ──
+   예전에는 만들자마자 조용히 저장돼서, 저장이 됐는지 안 됐는지 알 길이 없었다.
+   이제 저장은 [저장하기] 를 눌러야 일어나고, 지금 어느 상태인지 여기에 늘 적힌다.
+   ② 생성과 ③ 조율이 같이 쓴다 */
+.savebar{
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+  background:var(--white);border-radius:var(--r-btn);padding:14px 20px;min-height:56px;
+}
+.savebar .sv-dot{width:9px;height:9px;border-radius:50%;background:var(--dust);flex-shrink:0}
+.savebar .sv-t{font-size:14px;font-weight:600;letter-spacing:-.015em}
+.savebar .sv-s{font-size:12.5px;color:var(--slate);line-height:1.5}
+
+/* 저장 안 한 결과가 떠 있는 상태 — 눈에 걸리게 한다 */
+.savebar.dirty{background:var(--watch-tint)}
+.savebar.dirty .sv-dot{background:var(--signal);animation:svPulse 1.5s ease-in-out infinite}
+.savebar.dirty .sv-t{color:var(--clay)}
+@keyframes svPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+
+.savebar.saved{background:var(--ok-tint)}
+.savebar.saved .sv-dot{background:var(--ok)}
+.savebar.saved .sv-t{color:var(--ok)}
+@media print{ .savebar{display:none !important} }
+
+/* ── 오른쪽 서랍 ──
+   표가 화면 폭을 다 쓰도록, 곁들여 보는 목록은 옆에 세우지 않고 꺼내 본다.
+   ② 생성의 '배정 이유'와 ① 수집의 명단이 같은 물건을 쓴다 */
+.side-dock{
+  position:fixed;top:0;right:0;bottom:0;width:390px;max-width:92vw;z-index:140;
+  background:var(--canvas);box-shadow:-18px 0 48px rgba(0,0,0,.14);
+  display:flex;flex-direction:column;padding:26px 24px 24px;
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.8,.3,1);
+}
+.side-dock.open{transform:none}
+.sd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.sd-x{
+  width:36px;height:36px;border-radius:50%;border:none;background:rgba(20,20,19,.07);
+  font-size:17px;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex-shrink:0;
+}
+.sd-x:hover{background:rgba(20,20,19,.14)}
+.sd-sub{font-size:12.5px;color:var(--slate);margin-top:8px;line-height:1.5;flex-shrink:0}
+/* 비우면 자리도 비운다 — 빈 줄이 남으면 아래 목록이 이유 없이 내려간다 */
+.sd-sub:empty{display:none}
+.sd-body{flex:1;overflow-y:auto;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.side-scrim{position:fixed;inset:0;z-index:130;background:rgba(20,20,19,.18);border:none;cursor:pointer}
+.side-scrim[hidden]{display:none}
+@media print{ .side-dock,.side-scrim{display:none !important} }
+
+/* ── 탭 ── */
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.tab{
+  font-family:var(--font);font-size:14px;font-weight:600;letter-spacing:-.02em;
+  padding:11px 21px;border-radius:var(--r-pill);border:1px solid transparent;
+  background:var(--white);color:var(--ink);cursor:pointer;min-height:44px;transition:all .2s;
+}
+.tab:hover{background:rgba(20,20,19,.07)}
+.tab.on{background:var(--ink);color:var(--canvas)}
+.tabpane{display:none}
+.tabpane.on{display:block}
+
+/* ── 기사 현황 표 ── */
+table.drv{width:100%;border-collapse:separate;border-spacing:0}
+table.drv th{
+  text-align:left;font-size:11.5px;font-weight:700;color:var(--slate);
+  letter-spacing:.03em;text-transform:uppercase;padding:0 14px 12px;
+  border-bottom:1.5px solid rgba(20,20,19,.14);white-space:nowrap;
+}
+table.drv td{padding:13px 14px;border-bottom:1px solid rgba(20,20,19,.06);font-size:13.5px}
+table.drv tr:hover td{background:var(--canvas)}
+.drv-nm{font-weight:600;letter-spacing:-.02em}
+.wkbar{width:74px;height:6px;border-radius:var(--r-pill);background:rgba(20,20,19,.08);overflow:hidden;display:inline-block;vertical-align:middle;margin-right:9px}
+.wkbar i{display:block;height:100%;background:var(--ok);border-radius:var(--r-pill)}
+.wkbar i.high{background:var(--signal-light)}
+.wkbar i.full{background:var(--signal)}
+
+/* ── 일자별 카드 ── */
+.daygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:16px}
+.daycard{background:var(--white);border-radius:var(--r-btn);overflow:hidden;border:1px solid transparent}
+.daycard-h{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(20,20,19,.07)}
+.dc-row{display:grid;grid-template-columns:46px 1fr auto;gap:11px;align-items:center;padding:11px 18px;border-bottom:1px solid rgba(20,20,19,.045);font-size:12.5px}
+.dc-row:last-child{border-bottom:none}
+.dc-vid{font-weight:700;font-size:12px;padding:3px 0;border-radius:var(--r-micro);text-align:center}
+.dc-course{font-size:11.5px;color:var(--slate);line-height:1.3}
+.dc-drv{font-weight:600;font-size:12.5px}
+
+/* ── 순환 맵 ── */
+table.rot{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+table.rot td,table.rot th{border-right:1px solid rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.5)}
+table.rot th{font-size:10.5px;color:var(--slate);font-weight:700;height:26px;padding:0 3px}
+table.rot td.rc{width:26px;height:28px;text-align:center;font-size:9.5px;font-weight:700;color:#fff}
+table.rot td.rname{width:132px;min-width:132px;text-align:left;padding:0 11px;font-size:11.5px;background:var(--white);border-right:1.5px solid rgba(20,20,19,.14)}
+
+/* ── diff 행 ── */
+.diff-row{
+  display:grid;gap:12px;align-items:center;background:var(--white);
+  border-radius:var(--r-btn);padding:11px 14px;border:1px solid transparent;font-size:12.5px;
+}
+.diff-day{font-size:11.5px;font-weight:700;color:var(--slate)}
+.diff-before{color:var(--slate);text-decoration:line-through;font-weight:500}
+.diff-arrow{color:var(--dust);margin:0 6px}
+.diff-after{font-weight:700;color:var(--clay)}
+.diff-why{font-size:11.5px;color:var(--slate);margin-top:3px}
+
+/* ── 반응형 ── */
+@media (max-width:1080px){
+  .topnav{padding:8px 10px 8px 18px}
+  .topnav .brand{margin-right:12px;font-size:15px}
+  .topnav a{padding:9px 11px;font-size:13.5px}
+}
+@media (max-width:760px){
+  .page{padding:0 18px}
+  .page-head h1{font-size:29px}
+  .h1{font-size:38px}
+}
+
+/* ── 인쇄 ── */
+@media print{
+  .topnav,.btn,.tabs,.no-print{display:none !important}
+  body{background:#fff}
+  body::before{display:none}
+  .page{max-width:none;padding:0}
+  .grid-shell{box-shadow:none;border:none;padding:0}
+  table.sched td,table.sched th{border-color:#bbb !important}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   관리자 셸 — 좌측 사이드바 + 넓은 작업영역
+   layout-preview.html 에서 검증한 것을 그대로 옮겼다.
+   기사 앱도 이 파일을 읽으므로 위쪽 규칙은 손대지 않고 파일 끝에만
+   얹는다. 여기 있는 건 전부 새 클래스이거나 .admin 으로 좁혀져 있어서
+   기사 화면에는 아무 영향이 없다.
+   ══════════════════════════════════════════════════════════════ */
+
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);height:100vh}
+/* #shell 은 그리드 아이템이라 세로로 늘어나지만, 그 안의 aside 는 제 내용만큼만 커진다.
+   그대로 두면 메뉴가 짧을 때 좌하단에 흰 띠가 남는다. 아이템을 세로 플렉스로 만들어
+   aside 가 남은 높이를 다 쓰게 한다. (display:contents 로 aside 를 직접 그리드 아이템으로
+   만드는 방법도 있지만, JS 가 사이드바를 채우기 전 한 프레임 동안 본문이 250px 칸으로
+   밀려 들어가 깜빡인다) */
+/* 사이드바는 JS 가 만들어 넣는다. 그전까지 이 칸이 본문과 같은 밝은 색이면
+   페이지를 옮길 때마다 왼쪽에 흰 띠가 한 번 번쩍인다. 색을 미리 깔아 둔다 */
+#shell{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--ink)}
+#shell > .side{flex:1;min-height:0}
+
+/* ── 좌측 사이드바 ──
+   각진 ERP 사이드바가 아니라 필 모양으로 나머지 화면과 언어를 맞췄다. */
+.side{
+  background:var(--ink);color:rgba(243,240,238,.75);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.side-logo{padding:28px 24px 22px;display:flex;align-items:center;gap:13px;flex-shrink:0}
+.side-logo .mark{
+  width:38px;height:38px;border-radius:50%;background:var(--signal);
+  display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;
+  letter-spacing:-.02em;
+}
+.side-logo .nm{font-size:16.5px;font-weight:700;letter-spacing:-.03em;color:var(--canvas);line-height:1.15}
+.side-logo .sub{font-size:11px;color:rgba(243,240,238,.42);margin-top:2px;letter-spacing:.02em}
+
+.side-user{
+  margin:0 14px 8px;padding:13px 14px;border-radius:var(--r-btn);
+  background:rgba(255,255,255,.07);display:flex;align-items:center;gap:11px;flex-shrink:0;
+}
+.side-user .av{
+  width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);
+  display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--canvas);flex-shrink:0;
+}
+.side-user .who{font-size:13.5px;font-weight:600;color:var(--canvas)}
+.side-user .role{font-size:11px;color:rgba(243,240,238,.5);margin-top:1px}
+
+/* 로고·사용자·푸터는 고정이고 메뉴만 늘어나므로 여기만 스크롤한다 */
+.side-scroll{flex:1;overflow-y:auto;padding:8px 0 24px}
+/* 전역 스크롤바는 밝은 바탕용이라 어두운 사이드바에서 보이지 않는다 */
+.side-scroll::-webkit-scrollbar{width:8px}
+.side-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border:2px solid transparent}
+
+/* 그룹 라벨 — .eyebrow 를 어두운 바탕용으로 다시 쓴 것 */
+.mgroup{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:rgba(243,240,238,.4);padding:18px 24px 8px;
+}
+.mgroup::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--signal-light);flex-shrink:0}
+
+/* 메뉴 — 필 모양. 현재 항목은 크림색으로 뒤집어 한눈에 찾게 한다 */
+.mitem{
+  display:flex;align-items:center;gap:11px;margin:2px 12px;padding:10px 16px;
+  font-size:14px;font-weight:500;letter-spacing:-.015em;
+  color:rgba(243,240,238,.8);cursor:pointer;border-radius:var(--r-pill);
+  transition:background .16s,color .16s;
+  /* 미리보기에서는 div 였는데 실제 셸에서는 <a> 라 기본 밑줄이 딸려온다 */
+  text-decoration:none;
+}
+.mitem:hover{background:rgba(255,255,255,.09);color:var(--canvas)}
+.mitem.on{background:var(--canvas);color:var(--ink);font-weight:600}
+/* 아이콘 자리를 고정해 라벨 시작점이 흔들리지 않게 한다 */
+.mitem .ic{width:16px;text-align:center;font-size:12px;opacity:.7;flex-shrink:0;font-variant-numeric:tabular-nums}
+.mitem.on .ic{opacity:1;color:var(--signal)}
+.mitem .badge{
+  margin-left:auto;font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--r-pill);
+  background:var(--signal);color:#fff;
+}
+
+.side-foot{
+  padding:16px 24px;border-top:1px solid rgba(255,255,255,.1);flex-shrink:0;
+  font-size:11.5px;color:rgba(243,240,238,.42);line-height:1.5;
+}
+
+/* ── 작업영역 — 본문 디자인은 그대로 두고 스크롤만 여기로 옮긴다.
+   사이드바가 같이 스크롤되면 31일 표를 훑는 동안 메뉴를 잃는다. ── */
+.work{overflow-y:auto;background:var(--canvas);position:relative}
+/* 최대 폭을 없애고 좌우 여백은 15px 만 남긴다. 31일 표가 이 화면의 주인공이라
+   한 픽셀이라도 표에 주는 편이 낫다.
+   대신 글은 사이드바에 붙으면 읽기 나쁘므로 머리글에만 여백을 더 준다 */
+.work .page{max-width:none;margin:0;padding:0 15px 56px}
+.work .page-head{padding:40px 22px 26px}
+
+/* ── 조회 조건 — 필 모양 셀렉트 ── */
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.fld{display:flex;align-items:center;gap:8px}
+.fld > label{font-size:13px;font-weight:600;color:var(--slate);white-space:nowrap}
+.fld select,.fld input[type=number]{
+  font-family:var(--font);font-size:13.5px;font-weight:500;padding:9px 16px;
+  border-radius:var(--r-pill);border:1px solid transparent;
+  background:rgba(20,20,19,.065);color:var(--ink);min-height:40px;cursor:pointer;
+}
+.fld input[type=range]{accent-color:var(--signal);width:190px}
+
+/* ── 관리자 셸 전용 ──
+   .admin 으로 좁힌 이유: 기사 앱은 문서 스크롤을 그대로 써야 한다.
+   여기서 overflow 를 전역으로 잠그면 기사 화면이 스크롤되지 않는다. */
+html.admin,body.admin{height:100%;overflow:hidden}
+/* .work .page 와 같은 값. .page 가 .work 밖에 놓인 관리자 페이지도
+   같은 여백을 갖도록 body 기준으로 한 번 더 잡아 둔다. */
+body.admin .page{max-width:none;margin:0;padding:0 15px 56px}
+body.admin .page-head{padding:40px 22px 26px}
+@media print{
+  .shell{display:block;height:auto}
+  .side,.pv{display:none !important}
+  .work{overflow:visible;height:auto}
+  /* 위 .admin 규칙의 height:100%/overflow:hidden 을 풀지 않으면
+     브라우저가 첫 장에서 잘라 버린다. 종이 여백도 프린터에 맡긴다. */
+  html.admin,body.admin{height:auto;overflow:visible}
+  body.admin .page{max-width:none;padding:0}
+}
+/* 데스크톱 전제이지만 좁은 화면에서 아예 못 쓰게 두지는 않는다.
+   사이드바를 걷어내 밀어 넣고 .side-toggle 로 여닫는다. */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:250px;z-index:80;
+        transform:translateX(-100%);transition:transform .22s}
+  .side.open{transform:none}
+  .side-toggle{display:inline-flex !important}
+}
+.side-toggle{display:none}
+
+/* ══════════════════════════════════════════════════════════════
+   인쇄 보강 — 31일 표를 A4 한 장 폭에 앉힌다
+
+   위쪽 두 @media print 블록은 사이드바를 걷어내고 세로 잘림을 푸는 데까지
+   해 뒀다. 그런데도 조율·운영 화면의 31일 표는 우측 끝 두 칸(합계·주최대)이
+   종이 밖으로 밀려 잘렸다. 화면용 셀 폭(29px)과 좌우 고정(position:sticky)이
+   그대로 살아 있어서다. 종이에는 스크롤이 없으니 고정할 것도 없다.
+
+   여기서만 인쇄용 값으로 덮는다. 위 블록들의 값은 건드리지 않는다.
+   (이 파일 맨 끝이라 같은 우선순위끼리는 여기 값이 이긴다)
+   ══════════════════════════════════════════════════════════════ */
+@media print{
+  /* 세로가 긴 표라 가로로 눕혀야 한 장에 들어간다 */
+  @page{size:A4 landscape;margin:10mm}
+
+  /* 화면에서 가로 스크롤을 만들던 상자. 종이에서는 넘친 부분이 그냥 사라진다 */
+  .grid-scroll{overflow:visible}
+
+  table.sched{font-size:8.5px}
+  /* 폭을 내용에 맡긴다. 42px 를 유지하면 31칸만 1302px 를 먹는다 */
+  table.sched td.cell{width:auto;min-width:0;height:20px}
+  /* 화면에서는 셀 안쪽 배지를 absolute 로 띄웠는데, 그러면 셀이 제 내용만큼
+     좁아지지 못한다. 인쇄에서는 글자를 제자리에 흘려보낸다 */
+  .cell-in{position:static;inset:auto;font-size:8px}
+  /* sticky 는 인쇄에서 첫 장에만 남거나 겹쳐 찍힌다 */
+  table.sched thead th{position:static}
+  th.rowhead,td.rowhead{position:static;width:80px;min-width:80px}
+
+  /* 화면에는 없고 종이에만 나오는 머리글 — 무슨 표인지 종이만 보고 알게 한다 */
+  .print-head{display:block !important}
+}
+.print-head{display:none}
+
+/* ── 52시간 궤도 게이지 ──────────────────────────────────────
+   design_preview_v4.html 에서 옮겨 왔다. 미리보기의 서명 요소인데
+   첫 구현 때 마크업을 빠뜨려 화면에서 사라졌던 부분이다.
+   주차 수가 달마다 5개 또는 6개라 링을 감싸 접히게 둔다. */
+.hours-panel{
+  background:var(--ink);color:var(--canvas);border-radius:var(--r-card);padding:26px 24px;
+}
+.hours-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.hours-name{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.hours-week-row{display:flex;gap:14px;flex-wrap:wrap}
+.hw{text-align:center;flex:1;min-width:78px}
+.hw .hw-lbl{font-size:11px;color:rgba(243,240,238,.5);font-weight:600;letter-spacing:.02em}
+.hw .hw-val{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:14px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+}
+.hw-ring{position:relative;width:62px;height:62px;margin:0 auto 8px}
+.hw-ring circle{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.3,1),stroke .3s}
+.hours-foot{
+  margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);
+  display:flex;align-items:center;gap:11px;font-size:13px;color:rgba(243,240,238,.75);flex-wrap:wrap;
+}
+/* 어두운 패널 위에서는 칩 색을 밝은 쪽으로 뒤집는다 */
+/* 같은 처지의 기사들 — 눌러서 갈아탄다 */
+.hp-peers{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hp-peers-l{font-size:11px;font-weight:700;color:rgba(243,240,238,.45);letter-spacing:.01em;margin-right:2px}
+.hp-peer{
+  font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:-.01em;
+  padding:5px 11px;min-height:30px;border-radius:var(--r-pill);border:none;cursor:pointer;
+  background:rgba(255,255,255,.1);color:rgba(243,240,238,.78);
+  transition:background .16s,color .16s;
+}
+.hp-peer:hover{background:rgba(255,255,255,.2);color:#F3F0EE}
+.hp-peer.alert{background:rgba(207,69,0,.32);color:#FFB08A}
+.hp-peer.on{background:var(--signal-light);color:#fff}
+.hp-quiet{font-weight:600;color:rgba(243,240,238,.35)}
+.hours-panel .chip{background:rgba(255,255,255,.1);color:rgba(243,240,238,.8);border-color:transparent}
+.hours-panel .chip.ok{background:rgba(126,190,132,.16);color:#9BD1A1}
+.hours-panel .chip.watch{background:rgba(243,115,56,.2);color:#F79B6E}
+.hours-panel .chip.alert{background:rgba(207,69,0,.28);color:#FF9166}
+.hours-panel .eyebrow{color:rgba(243,240,238,.62)}
+@media print{ .hours-panel{display:none} }

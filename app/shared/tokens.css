@@ -1,0 +1,46 @@
+/* design/디자인.md (Mastercard 시스템) 기반 토큰.
+   관리자 도구에 필요한 상태색만 같은 온도로 확장했다. */
+:root{
+  /* 표면 */
+  --canvas:#F3F0EE;   /* 페이지 바탕 — 흰색을 쓰지 않는다 */
+  --lifted:#FCFBFA;   /* 종이 위의 종이 */
+  --white:#FFFFFF;    /* 플로팅 내비 · 데이터 격자 · 모달 */
+  --bone:#F4F4F4;
+
+  /* 잉크 */
+  --ink:#141413;
+  --charcoal:#262627;
+  --slate:#696969;
+  --granite:#555555;
+  --dust:#D1CDC7;
+
+  /* 신호 — 원문 역할 계승. Signal Orange 는 "규정 위반" 전용 */
+  --signal:#CF4500;
+  --signal-light:#F37338;
+  --clay:#9A3A0A;
+  --link:#3860BE;
+
+  /* 확장 — 통과/안전을 알릴 초록만 새로 더했다 */
+  --ok:#4E7A52;
+  --ok-tint:rgba(78,122,82,.10);
+  --watch-tint:rgba(243,115,56,.13);
+  --alert-tint:rgba(207,69,0,.10);
+  --link-tint:rgba(56,96,190,.10);
+
+  /* 순환 그룹 4색 */
+  --gA:#9A3A0A; --gA-t:rgba(154,58,10,.11);
+  --gB:#F37338; --gB-t:rgba(243,115,56,.13);
+  --gC:#3860BE; --gC-t:rgba(56,96,190,.11);
+  --gD:#141413; --gD-t:rgba(20,20,19,.09);
+
+  /* Sofia Sans 는 fonts.css 에 base64 로 심어 뒀다 (라틴·숫자 담당).
+     한글은 시스템에 깔린 폰트가 맡는다. 인터넷 없이도 그대로 보인다. */
+  --font:'Sofia Sans','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',
+         'Noto Sans KR',system-ui,-apple-system,sans-serif;
+
+  /* 반경 — 20 / 40 / 999 3단. 8~12 는 쓰지 않는다 */
+  --r-btn:20px; --r-card:40px; --r-pill:999px; --r-micro:6px;
+
+  --e1:rgba(0,0,0,.04) 0 4px 24px 0;
+  --e2:rgba(0,0,0,.08) 0 24px 48px 0;
+}

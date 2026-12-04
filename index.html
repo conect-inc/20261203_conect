@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>20261203_코넥트_발표</title>
-<style>body{margin:0;background:#e5e5e5}main{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}img{display:block;max-width:100%;height:auto;box-shadow:0 1px 4px rgba(0,0,0,.2)}</style>
+<style>body{margin:0;background:#e5e5e5}main{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}img{display:block;max-width:100%;height:auto;box-shadow:0 1px 4px rgba(0,0,0,.2)}.live{position:relative;width:960px;max-width:100%;aspect-ratio:4/3;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}.live iframe{position:absolute;left:0;top:0;width:1680px;height:1260px;border:0;transform-origin:0 0}</style>
 </head>
 <body>
 <main>
@@ -46,7 +46,7 @@
 <img id="36" src="img/261203_36.jpg" alt="슬라이드 36" loading="lazy">
 <img id="37" src="img/261203_37.jpg" alt="슬라이드 37" loading="lazy">
 <img id="38" src="img/261203_38.jpg" alt="슬라이드 38" loading="lazy">
-<img id="39" src="img/261203_39.jpg" alt="슬라이드 39" loading="lazy">
+<div id="39" class="live" aria-label="슬라이드 39 · 배차시스템 시연"><iframe src="app/admin/generate.html" title="배차시스템 · 스케줄 생성 시연" loading="lazy"></iframe></div>
 <img id="40" src="img/261203_40.jpg" alt="슬라이드 40" loading="lazy">
 <img id="41" src="img/261203_41.jpg" alt="슬라이드 41" loading="lazy">
 <img id="42" src="img/261203_42.jpg" alt="슬라이드 42" loading="lazy">
@@ -67,5 +67,6 @@
 <img id="57" src="img/261203_57.jpg" alt="슬라이드 57" loading="lazy">
 <img id="58" src="img/261203_58.jpg" alt="슬라이드 58" loading="lazy">
 </main>
+<script>function fitLive(){document.querySelectorAll(".live").forEach(function(w){w.querySelector("iframe").style.transform="scale("+(w.clientWidth/1680)+")";});}addEventListener("resize",fitLive);fitLive();</script>
 </body>
 </html>
