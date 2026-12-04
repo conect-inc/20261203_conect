@@ -1,6 +1,32 @@
-/* ── 발표 39번 공개본: 월 표기 ──
-   색은 원래 관리자 화면(tokens.css) 그대로 쓴다. 안내 문구를 걷어 낸 자리에 배차하는 달만 가운데 크게 둔다. */
-.ai-head{display:flex;justify-content:center;padding:26px 0 20px;
-  border-bottom:1px solid rgba(20,20,19,.10);margin-bottom:22px}
-.ai-head .ym{font-size:72px;font-weight:700;letter-spacing:-.04em;line-height:1;
+/* ── 발표 39번 공개본 ──
+   색은 원래 관리자 화면(tokens.css) 그대로 쓴다.
+   슬라이드(4:3) 한 장 안에 월 표기 · 버튼 · 숫자 · 23명 × 31일 표가 스크롤 없이 다 들어가도록 촘촘하게 줄였다. */
+
+/* 월 표기 — 가운데 */
+.ai-head{display:flex;justify-content:center;padding:14px 0 10px;
+  border-bottom:1px solid rgba(20,20,19,.10);margin-bottom:12px}
+.ai-head .ym{font-size:48px;font-weight:700;letter-spacing:-.04em;line-height:1;
   color:var(--ink);font-variant-numeric:tabular-nums}
+
+body.embed .page{padding-top:6px!important}
+body.embed .work .page{padding-bottom:8px}
+body.embed #split{padding-bottom:0}
+
+/* 버튼 줄 · 숫자 카드 */
+body.embed .page > div[style*="margin-bottom:20px"]{margin-bottom:10px!important}
+body.embed .btn{min-height:40px;padding:8px 20px;font-size:15px}
+body.embed .kpi-row{margin-bottom:10px!important;gap:10px}
+body.embed .kpi{padding:10px 18px;display:flex;align-items:baseline;gap:12px;border-radius:16px}
+body.embed .kpi .k-l{font-size:13px}
+body.embed .kpi .k-v{font-size:28px;margin-top:0}
+body.embed .kpi .k-s{margin-top:0}
+
+/* 배차 표 */
+body.embed .grid-shell{padding:12px 12px 8px;border-radius:24px}
+body.embed .grid-shell > div:first-child{margin-bottom:6px!important}
+body.embed table.sched thead th{height:32px}
+body.embed td.rowhead,body.embed table.sched td.cell,
+body.embed td.total,body.embed td.hrs{height:40px}
+body.embed .cell-in{inset:2px}
+body.embed .rh-name{font-size:15px}
+body.embed tfoot td{height:38px}
