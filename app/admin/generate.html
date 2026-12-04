@@ -224,15 +224,9 @@ if (!Object.keys(store.getApplications()).length) DMS_DEMO.bulkApply(store);
 /* 월 머리 — 안내 문구를 걷어 낸 자리에 지금 배차하는 달을 크게 둔다 */
 (function(){
   const c = store.getConfig();
-  const mm = String(c.baseMonth).padStart(2, '0');
   const head = document.createElement('header');
   head.className = 'ai-head';
-  head.innerHTML =
-    '<div><div class="mon"><span class="ym">' + c.baseYear + '.<b>' + mm + '</b></span>'
-    + '<span class="ko">' + c.baseMonth + '월 배차<small>스케줄 생성</small></span></div></div>'
-    + '<div class="meta"><span><em>' + c.totalDays + '</em>일</span>'
-    + '<span>기사 <em>' + DMS_DATA.emps().length + '</em>명</span>'
-    + '<span>하루 정원 <em>' + c.quota + '</em>명</span></div>';
+  head.innerHTML = '<span class="ym">' + c.baseMonth + '월</span>';
   document.querySelector('.page').prepend(head);
 })();
 

@@ -1,13 +1,6 @@
 /* ── 발표 39번 공개본: 월 표기 ──
-   색은 원래 관리자 화면(tokens.css) 그대로 쓴다. 안내 문구를 걷어 낸 자리에 배차하는 달만 크게 둔다. */
-.ai-head{display:flex;align-items:flex-end;gap:28px;padding:30px 4px 22px;
+   색은 원래 관리자 화면(tokens.css) 그대로 쓴다. 안내 문구를 걷어 낸 자리에 배차하는 달만 가운데 크게 둔다. */
+.ai-head{display:flex;justify-content:center;padding:26px 0 20px;
   border-bottom:1px solid rgba(20,20,19,.10);margin-bottom:22px}
-.ai-head .mon{display:flex;align-items:baseline;gap:18px}
-.ai-head .ym{font-size:84px;font-weight:700;letter-spacing:-.045em;line-height:.9;
+.ai-head .ym{font-size:72px;font-weight:700;letter-spacing:-.04em;line-height:1;
   color:var(--ink);font-variant-numeric:tabular-nums}
-.ai-head .ko{font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
-.ai-head .ko small{display:block;font-size:15px;font-weight:600;color:var(--slate);letter-spacing:0;margin-top:6px}
-.ai-head .meta{margin-left:auto;display:flex;gap:10px}
-.ai-head .meta span{font-size:14px;font-weight:600;color:var(--charcoal);
-  padding:10px 16px;border-radius:var(--r-pill);background:var(--white)}
-.ai-head .meta span em{font-style:normal;font-weight:700;color:var(--ink);font-size:19px;margin-right:4px;font-variant-numeric:tabular-nums}
