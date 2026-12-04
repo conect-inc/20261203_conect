@@ -36,7 +36,7 @@ body.embed .work .page{padding:0 26px 40px}
   letter-spacing:.22em;color:var(--ai-hi);text-transform:uppercase}
 .ai-head .tag i{width:9px;height:9px;border-radius:50%;background:var(--ok);
   box-shadow:0 0 0 0 rgba(63,214,160,.6);animation:aiPing 1.8s ease-out infinite}
-.ai-head .mon{display:flex;align-items:baseline;gap:18px;margin-top:10px}
+.ai-head .mon{display:flex;align-items:baseline;gap:18px}
 .ai-head .ym{font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:.9;
   font-variant-numeric:tabular-nums;
   background:linear-gradient(100deg,#fff 0%,#cfe0ff 45%,var(--ai-hi) 100%);

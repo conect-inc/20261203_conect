@@ -228,8 +228,7 @@ if (!Object.keys(store.getApplications()).length) DMS_DEMO.bulkApply(store);
   const head = document.createElement('header');
   head.className = 'ai-head';
   head.innerHTML =
-    '<div><span class="tag"><i></i>AI Dispatch Engine</span>'
-    + '<div class="mon"><span class="ym">' + c.baseYear + '.<b>' + mm + '</b></span>'
+    '<div><div class="mon"><span class="ym">' + c.baseYear + '.<b>' + mm + '</b></span>'
     + '<span class="ko">' + c.baseMonth + '월 배차<small>스케줄 생성</small></span></div></div>'
     + '<div class="meta"><span><em>' + c.totalDays + '</em>일</span>'
     + '<span>기사 <em>' + DMS_DATA.emps().length + '</em>명</span>'
